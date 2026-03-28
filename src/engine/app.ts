@@ -13,6 +13,13 @@ export class App {
   frameDelta = 0;
   frameElapsed = 0;
 
+  // State machine
+  state: string = "";
+  private nextState: string | null = null;
+  stateJustChanged = false;
+  private onEnterCallbacks = new Map<string, SystemFn[]>();
+  private onExitCallbacks = new Map<string, SystemFn[]>();
+
   constructor() {
     this.world = createWorld();
     for (const schedule of Object.values(Schedule)) {
@@ -38,6 +45,31 @@ export class App {
     return this;
   }
 
+  addState(initial: string): this {
+    this.state = initial;
+    return this;
+  }
+
+  setState(next: string): void {
+    this.nextState = next;
+  }
+
+  onEnter(state: string, fn: SystemFn): this {
+    if (!this.onEnterCallbacks.has(state)) {
+      this.onEnterCallbacks.set(state, []);
+    }
+    this.onEnterCallbacks.get(state)!.push(fn);
+    return this;
+  }
+
+  onExit(state: string, fn: SystemFn): this {
+    if (!this.onExitCallbacks.has(state)) {
+      this.onExitCallbacks.set(state, []);
+    }
+    this.onExitCallbacks.get(state)!.push(fn);
+    return this;
+  }
+
   runFrame(delta: number, elapsed: number): void {
     this.frameDelta = delta;
     this.frameElapsed = elapsed;
@@ -47,6 +79,7 @@ export class App {
       this.startupRan = true;
     }
 
+    this.processStateTransitions();
     this.runSchedule(Schedule.PreUpdate);
 
     this.fixedAccumulator += delta;
@@ -57,6 +90,31 @@ export class App {
 
     this.runSchedule(Schedule.Update);
     this.runSchedule(Schedule.PostUpdate);
+  }
+
+  private processStateTransitions(): void {
+    this.stateJustChanged = false;
+    if (this.nextState === null || this.nextState === this.state) {
+      this.nextState = null;
+      return;
+    }
+
+    const prev = this.state;
+    const next = this.nextState;
+    this.nextState = null;
+
+    const exitCallbacks = this.onExitCallbacks.get(prev);
+    if (exitCallbacks) {
+      for (const fn of exitCallbacks) fn(this.world);
+    }
+
+    this.state = next;
+    this.stateJustChanged = true;
+
+    const enterCallbacks = this.onEnterCallbacks.get(next);
+    if (enterCallbacks) {
+      for (const fn of enterCallbacks) fn(this.world);
+    }
   }
 
   private runSchedule(schedule: Schedule): void {

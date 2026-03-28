@@ -9,5 +9,8 @@ export { Ref } from "./traits/ref";
 export { Input } from "./traits/input";
 export { syncView } from "./systems/sync-view";
 export { inputPlugin } from "./plugins/input.plugin";
+export { Events } from "./traits/events";
+export { EventBus } from "./events";
+export { inState, stateChanged } from "./state";
 export { GameProvider, useApp } from "./components/GameProvider";
 export { GameLoop } from "./components/GameLoop";
