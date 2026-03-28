@@ -12,5 +12,7 @@ export { inputPlugin } from "./plugins/input.plugin";
 export { Events } from "./traits/events";
 export { EventBus } from "./events";
 export { inState, stateChanged } from "./state";
+export { physicsPlugin } from "./plugins/physics.plugin";
 export { GameProvider, useApp } from "./components/GameProvider";
 export { GameLoop } from "./components/GameLoop";
+export { PhysicsProvider } from "./components/PhysicsProvider";

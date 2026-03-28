@@ -18,11 +18,12 @@ export function movePlayer(world: World): void {
       _forward.set(0, 0, -1).applyEuler(transform.rotation);
       _right.set(1, 0, 0).applyEuler(transform.rotation);
 
-      const acceleration = movement.speed * time.delta;
+      const dt = time.fixedDelta;
+      const acceleration = movement.speed * dt;
       movement.velocity.addScaledVector(_forward, input.forward * acceleration);
       movement.velocity.addScaledVector(_right, input.strafe * acceleration);
 
-      transform.position.addScaledVector(movement.velocity, time.delta);
+      transform.position.addScaledVector(movement.velocity, dt);
 
       movement.velocity.multiplyScalar(movement.damping);
     });

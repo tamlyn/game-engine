@@ -16,7 +16,7 @@ export function playerPlugin(app: App): void {
   app.addSystem(Schedule.Update, mouseLook, {
     runIf: inState(app, GameState.Playing),
   });
-  app.addSystem(Schedule.Update, movePlayer, {
+  app.addSystem(Schedule.FixedUpdate, movePlayer, {
     runIf: inState(app, GameState.Playing),
   });
 }
