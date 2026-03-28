@@ -6,6 +6,8 @@ export { corePlugin } from "./plugins/core.plugin";
 export { Time } from "./traits/time";
 export { Transform } from "./traits/transform";
 export { Ref } from "./traits/ref";
+export { Input } from "./traits/input";
 export { syncView } from "./systems/sync-view";
+export { inputPlugin } from "./plugins/input.plugin";
 export { GameProvider, useApp } from "./components/GameProvider";
 export { GameLoop } from "./components/GameLoop";

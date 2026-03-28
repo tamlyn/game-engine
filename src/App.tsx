@@ -1,6 +1,7 @@
 import { Canvas } from "@react-three/fiber";
 import { GameProvider, GameLoop } from "./engine";
-import { CubeRenderer } from "./game/renderers/CubeRenderer";
+import { PlayerRenderer } from "./game/renderers/PlayerRenderer";
+import { CameraRenderer } from "./game/renderers/CameraRenderer";
 import { createApp } from "./game/setup";
 
 const app = createApp();
@@ -12,7 +13,9 @@ export default function App() {
         <GameLoop />
         <ambientLight intensity={0.5} />
         <directionalLight position={[5, 5, 5]} intensity={1} />
-        <CubeRenderer />
+        <gridHelper args={[20, 20, "#888888", "#444444"]} />
+        <PlayerRenderer />
+        <CameraRenderer />
       </Canvas>
     </GameProvider>
   );
