@@ -1,54 +1,55 @@
-# React + TypeScript + Vite
+# 3D Game Engine
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A forkable 3D game engine for the browser, built on React Three Fibre and an entity component system. Fork this repo, delete the demo, and start building your game.
 
-Currently, two official plugins are available:
+## What's included
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Entity Component System** — Data-oriented architecture using Koota. Define small, composable data traits and attach them to entities. Systems are plain functions that query and update entities. Scales cleanly from prototypes to complex games.
 
-## Expanding the ESLint configuration
+- **Plugin system** — Each feature (player, camera, enemies, physics) is a self-contained plugin that registers its own data, logic, and lifecycle hooks. Add or remove features by adding or removing a single line.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Scheduled game loop** — Five named phases run each frame: Startup (once), PreUpdate, FixedUpdate (deterministic 60Hz), Update, and PostUpdate. Physics and gameplay run at a fixed rate independent of the display refresh rate.
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+- **Game state machine** — Define states like Playing, Paused, and GameOver. Systems are gated by state so you don't need conditionals scattered through your code. Enter/exit hooks let you spawn and despawn per-state content.
+
+- **Event bus** — A double-buffered event queue for communication between systems without tight coupling.
+
+- **Physics** — Rapier 3D physics via @react-three/rapier. Rigid bodies, colliders, and constraints declared in JSX alongside your rendering code.
+
+- **Input handling** — Keyboard and mouse input polling with pointer lock support, mapped to a structured Input trait.
+
+- **Testing infrastructure** — Vitest configured and ready. Systems are pure functions of the ECS world, so they're fast and easy to test without a browser.
+
+## Quick start
+
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+WASD to move, mouse to look (click to capture), P to pause.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Commands
 
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
-```
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the Vite dev server |
+| `npm test` | Run all tests |
+| `npm run test:watch` | Run tests in watch mode |
+| `npm run build` | Type-check and build for production |
+| `npm run lint` | Run ESLint |
+
+## Making a game
+
+See [GAME_DEVELOPMENT.md](GAME_DEVELOPMENT.md) for a thorough guide covering the architecture, all key concepts, and a step-by-step walkthrough of adding a new feature.
+
+The short version: define **traits** (data), write **systems** (logic), create **renderers** (visuals), bundle them in a **plugin**, and register it.
+
+## Built with
+
+- [React](https://react.dev) + [TypeScript](https://www.typescriptlang.org) + [Vite](https://vite.dev)
+- [Koota](https://github.com/pmndrs/koota) — Entity component system
+- [React Three Fibre](https://r3f.docs.pmnd.rs) — React renderer for Three.js
+- [@react-three/drei](https://drei.docs.pmnd.rs) — Useful helpers for R3F
+- [@react-three/rapier](https://github.com/pmndrs/react-three-rapier) — Rapier 3D physics
+- [Vitest](https://vitest.dev) — Test runner
